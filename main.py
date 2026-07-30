@@ -93,36 +93,36 @@ for student in students:
 
     # 2. Validate Email
     if student["email"].count("@") != 1:
-        error.append("Thiếu @")
+        error.append("Thieu @")
 
     elif not (
         student["email"].endswith(".com")
         or student["email"].endswith(".edu.vn")
     ):
-        error.append("Email phải kết thúc bằng .com hoặc .edu.vn")
+        error.append("Email phai ket thuc bang .com hoac .edu.vn")
 
     # 3. Validate SĐT
     phone = student["phone"]
 
     if not phone.isdigit():
-        error.append("SDT phải là số nguyên")
+        error.append("SDT chua chu")
 
     elif len(phone) != 10:
-        error.append("SDT không đủ 10 số")
+        error.append("SDT khong du 10 so")
 
     elif not phone.startswith("0"):
-        error.append("SDT không bắt đầu bằng 0")
+        error.append("SDT khong bat dau bang so 0")
 
     # In kết quả
     if len(error) == 0:
         print(
             f"[{student['id']}] {student['name']} | "
             f"Email: {student['email']} | "
-            f"SDT: {student['phone']} -> HỒ SƠ HỢP LỆ"
+            f"SDT: {student['phone']} -> HO SO HOP LE"
         )
     else:
         print(
             f"[{student['id']}] {student['name']} | "
             f"Email: {student['email']} | "
-            f"SDT: {student['phone']} -> KHÔNG HỢP LỆ ({', '.join(error)})"
+            f"SDT: {student['phone']} -> KHONG HOP LE ({', '.join(error)})"
         )
