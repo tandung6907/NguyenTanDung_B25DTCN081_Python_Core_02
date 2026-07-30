@@ -7,6 +7,33 @@ orders = [
     {"id": "DH05", "name": "Samsung Galaxy S24",    "price": 22000000}
 ]
 
+students = [
+    {
+        "id": "SV01",
+        "name": "  Nguyen Van An  ",
+        "email": "  an.nguyen@rikkei.edu.vn ",
+        "phone": " 0987654321 "
+    },
+    {
+        "id": "SV02",
+        "name": " Tran Thi Bich ",
+        "email": " bich_gmail.com ",
+        "phone": " 0912345678 "
+    },
+    {
+        "id": "SV03",
+        "name": " Le Hoang Cuong ",
+        "email": " cuong@gmail.com ",
+        "phone": " 09876abcde "
+    },
+    {
+        "id": "SV04",
+        "name": " Pham Minh Dung ",
+        "email": " dung@gmail.com ",
+        "phone": " 0355667788 "
+    }
+]
+
 """ 
 2. BÀI 1: THỐNG KÊ ĐƠN HÀNG & CẢNH BÁO TẢI TRỌNG (15 - 20 PHÚT)
 Yêu cầu bài tập:
@@ -48,3 +75,54 @@ if is_suspicious:
 else:
     print("Khong co mat hang nao co gia tri vuot 50,000,000!")
 print(f"KET LUAN CAM CO: Co is_suspicious = {is_suspicious}")
+
+
+""" 
+3. BÀI 2: CHUẨN HÓA & VALIDATE HỒ SƠ SINH VIÊN (15 - 20 PHÚT)
+Yêu cầu bài tập:
+1. Dùng .strip() làm sạch khoảng trắng ở tên, email, phone.
+2. Validate Email: Phải chứa đúng 1 ký tự '@' và kết thúc bằng '.com' hoặc '.edu.vn'.
+3. Validate SĐT: Phải có đúng 10 chữ số, bắt đầu bằng '0', và chứa toàn chữ số.
+"""
+for student in students:
+    student["name"] = student["name"].strip()
+    student["email"] = student["email"].strip()
+    student["phone"] = student["phone"].strip()
+
+    error = []
+
+    # 2. Validate Email
+    if student["email"].count("@") != 1:
+        error.append("Thiếu @")
+
+    elif not (
+        student["email"].endswith(".com")
+        or student["email"].endswith(".edu.vn")
+    ):
+        error.append("Email phải kết thúc bằng .com hoặc .edu.vn")
+
+    # 3. Validate SĐT
+    phone = student["phone"]
+
+    if not phone.isdigit():
+        error.append("SDT phải là số nguyên")
+
+    elif len(phone) != 10:
+        error.append("SDT không đủ 10 số")
+
+    elif not phone.startswith("0"):
+        error.append("SDT không bắt đầu bằng 0")
+
+    # In kết quả
+    if len(error) == 0:
+        print(
+            f"[{student['id']}] {student['name']} | "
+            f"Email: {student['email']} | "
+            f"SDT: {student['phone']} -> HỒ SƠ HỢP LỆ"
+        )
+    else:
+        print(
+            f"[{student['id']}] {student['name']} | "
+            f"Email: {student['email']} | "
+            f"SDT: {student['phone']} -> KHÔNG HỢP LỆ ({', '.join(error)})"
+        )
